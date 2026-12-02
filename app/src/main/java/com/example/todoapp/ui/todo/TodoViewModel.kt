@@ -1,7 +1,6 @@
 package com.example.todoapp.ui.todo
 
 import android.app.Application
-import android.icu.text.CaseMap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.SharingStarted
@@ -20,7 +19,7 @@ class TodoViewModel(application: Application) : AndroidViewModel(application) {
         )
 
     fun addTodo(title: String, description: String) = viewModelScope.launch {
-        repository.add( title, description,)
+        repository.add(title, description)
     }
 
     fun updateTodo(id: Long, title: String, description: String) =

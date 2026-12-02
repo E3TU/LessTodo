@@ -17,7 +17,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -26,14 +25,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.coroutines.launch
 
 @Composable
 fun SettingsScreen(
     contentPadding: PaddingValues
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val materialYouEnabled by SettingsDataStore
         .materialYouEnabled(context)
         .collectAsStateWithLifecycle(initialValue = false)
@@ -63,9 +60,7 @@ fun SettingsScreen(
             Switch(
                 checked = materialYouEnabled,
                 onCheckedChange = { enabled ->
-                    scope.launch {
-                        SettingsDataStore.setMaterialYouEnabled(context, enabled)
-                    }
+                    SettingsDataStore.setMaterialYouEnabled(context, enabled)
                 }
             )
         }
