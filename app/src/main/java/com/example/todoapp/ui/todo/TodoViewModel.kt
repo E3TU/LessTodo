@@ -34,4 +34,9 @@ class TodoViewModel(application: Application) : AndroidViewModel(application) {
     fun delete(todo: Todo) = viewModelScope.launch {
         repository.delete(todo)
     }
+
+    /** Puts a deleted todo back, keeping its original id so the row is unchanged. */
+    fun restore(todo: Todo) = viewModelScope.launch {
+        repository.restore(todo)
+    }
 }

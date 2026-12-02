@@ -66,4 +66,6 @@ class TodoRepository(context: Context) {
 
     suspend fun toggle(todo: Todo) = dao.update(todo.copy(completed = !todo.completed))
     suspend fun delete(todo: Todo) = dao.delete(todo)
-}
+
+    /** Re-inserts a deleted todo with its original id; `autoGenerate` only applies to id 0. */
+    suspend fun restore(todo: Todo) = dao.insert(todo)}
